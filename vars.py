@@ -2,19 +2,19 @@ import os
 from os import environ
 
 # API Configuration
-API_ID = int(os.environ.get("API_ID", "22849789"))
-API_HASH = os.environ.get("API_HASH", "0fc127c6055acd59f00ec6c229e1e3c4")
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "8433872620:AAFbFPPeBjLul_gCx8KvP4sAW_lk7EkNiWo")
+API_ID = int(os.environ.get("API_ID", ""))
+API_HASH = os.environ.get("API_HASH", "")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
 
-CREDIT = os.environ.get("CREDIT", "〱𝗬𝗔𝗦𝗛▕")
+CREDIT = os.environ.get("CREDIT", "〱  𝕒𝕜𝕤𝕙𝕒𝕪⁬▕")
 # MongoDB Configuration
 DATABASE_NAME = os.environ.get("DATABASE_NAME", "Txt")
 DATABASE_URL = os.environ.get("DATABASE_URL", "mongodb+srv://yassuthakur750:Yash2835P@txt.qz9t8qs.mongodb.net/?retryWrites=true&w=majority&appName=Txt")
 MONGO_URL = DATABASE_URL  # For auth system
 
 # Owner and Admin Configuration
-OWNER_ID = int(os.environ.get("OWNER_ID", "7296271316"))
-ADMINS = [int(x) for x in os.environ.get("ADMINS", "7296271316").split()]  # Default to owner ID
+OWNER_ID = int(os.environ.get("OWNER_ID", "7268596608"))
+ADMINS = [int(x) for x in os.environ.get("ADMINS", "7268596608").split()]  # Default to owner ID
 
 # Channel Configuration
 PREMIUM_CHANNEL = "https://t.me/+W-Q51EuLf2QwYTl"
@@ -59,6 +59,7 @@ Please contact the admin @ItsUGBot to get access.</blockquote>""",
 
 <blockquote>Use format: {format}</blockquote>"""
 }
+
 
 
 
