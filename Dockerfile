@@ -1,36 +1,17 @@
-# ✅ Base image: Best stable Python version
-FROM python:3.10.13-slim
+FROM python:3.11-slim
 
-# ✅ Set working directory
 WORKDIR /app
+ENV PYTHONUNBUFFERED=1
 
-# ✅ Install system dependencies
-RUN apt-get update && apt-get install -y \
-    gcc \
-    ffmpeg \
-    aria2 \
-    libffi-dev \
-    build-essential \
-    python3-dev \
-    && apt-get clean \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl git procps \
     && rm -rf /var/lib/apt/lists/*
 
-# ✅ Copy all source code to container
+COPY testing.txt .
+RUN pip install --no-cache-dir -r testing.txt
+
 COPY . .
 
-# ✅ Make mp4decrypt executable (if present)
-RUN chmod +x /app/tools/mp4decrypt || true
+EXPOSE 8000
 
-# ✅ Upgrade pip and install Python packages
-RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -r ugbots.txt \
-    && pip install --no-cache-dir -U yt-dlp
-
-# ✅ Remove pyrofork if accidentally included
-RUN pip uninstall -y pyrofork || true
-
-# ✅ Explicitly install stable Pyrogram + TgCrypto
-RUN pip install --no-cache-dir -U pyrogram==2.0.106 tgcrypto==1.2.5
-
-# ✅ Final command: start Flask + Bot together
-CMD ["sh", "-c", "gunicorn app:app & python3 main.py"]
+CMD ["python3", "hub_agent.py", "--exec", "python3 test.py"]
